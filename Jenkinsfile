@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,6 +12,18 @@ pipeline {
         stage('Build and Test') {
             steps {
                 sh 'mvn clean test'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        mvn sonar:sonar \
+                        -Dsonar.projectKey=restaurant-app \
+                        -Dsonar.projectName="Restaurant Application"
+                    '''
+                }
             }
         }
     }
