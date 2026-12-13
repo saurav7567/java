@@ -18,11 +18,11 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh '''
-                        mvn sonar:sonar \
-                        -Dsonar.projectKey=restaurant-app \
-                        -Dsonar.projectName="Restaurant Application"
-                    '''
+                   sh '''
+    mvn sonar:sonar \
+    -Dsonar.projectKey=restaurant-app \
+    -Dsonar.projectName="Restaurant Application"
+'''
                 }
             }
         }
